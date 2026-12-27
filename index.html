@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaži programski jezik</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Kaži</h1>
+  <p>Programski jezik na srpskom. Napiši program, pokreni ga i gledaj kako radi red po red. Možeš da pišeš sa kvačicama, bez njih ili ćirilicom.</p>
+</header>
+
+<main>
+  <section class="work">
+    <div class="left">
+      <div class="chips" id="examples" aria-label="Primeri"></div>
+      <div class="editor">
+        <pre id="numbers" aria-hidden="true"></pre>
+        <div class="code">
+          <div id="mark" hidden></div>
+          <pre id="colors" aria-hidden="true"></pre>
+          <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program"></textarea>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="run" class="main" type="button">Pokreni</button>
+        <button id="step" type="button">Jedan korak</button>
+        <label>Brzina <input id="speed" type="range" min="0" max="5" value="4"></label>
+        <button id="share" type="button">Kopiraj link</button>
+      </div>
+      <p id="note" class="quiet" aria-live="polite"></p>
+    </div>
+
+    <div class="right">
+      <canvas id="paper" width="1200" height="1200" role="img" aria-label="Crtež koji pravi program"></canvas>
+      <div id="output" aria-live="polite"></div>
+      <form id="question" hidden>
+        <label for="answer" id="asked"></label>
+        <input id="answer" autocomplete="off">
+        <button type="submit">Odgovori</button>
+      </form>
+      <div id="variables" aria-label="Promenljive"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Mali rečnik</h2>
+    <p>Kad naučiš ove reči, znaš i kako razmišljaju Python i JavaScript. Promene se samo nazivi.</p>
+    <div class="words" id="words"></div>
+  </section>
+
+  <section>
+    <h2>Kako računar čita tvoj program</h2>
+    <p>Prvo ga iseče na reči i znakove. Zatim od njih napravi stablo, u kom se vidi šta čemu pripada. Na kraju ide kroz stablo i radi ono što piše.</p>
+    <h3>Reči i znakovi</h3>
+    <div id="tokens"></div>
+    <h3>Stablo</h3>
+    <div id="tree"></div>
+  </section>
+</main>
+
+<script src="lexer.js"></script>
+<script src="parser.js"></script>
+<script src="interpreter.js"></script>
+<script src="examples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
